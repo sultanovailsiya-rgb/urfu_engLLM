@@ -1,0 +1,4 @@
+{
+    "reasoning": "For an odd prime \\(p\\), the congruence \\(n^4\\equiv -1\\pmod p\\) forces an element of order \\(8\\) modulo \\(p\\), so \\(8\\mid p-1\\). Hence \\(p\\equiv 1\\pmod 8\\). The prime \\(2\\) fails modulo \\(4\\), and the smallest prime congruent to \\(1\\pmod 8\\) is \\(17\\). Since \\(x^4+1\\) has nonzero derivative at its roots modulo \\(17\\), its roots lift uniquely modulo \\(17^2\\), so \\(p=17\\).\n\nNow solve\n\\[\nm^4\\equiv -1 \\pmod{289}.\n\\]\nModulo \\(17\\), the four roots of \\(x^4\\equiv -1\\) are\n\\[\n2,\\ 8,\\ 9,\\ 15.\n\\]\nWrite each lift as \\(m=r+17k\\). Using\n\\[\nr^4+1+17k(4r^3)\\equiv 0\\pmod{289},\n\\]\nwe get the lifted roots:\n\\[\n\\begin{array}{c|c|c}\nr & k & r+17k\\\\\\hline\n2&9&155\\\\\n8&6&110\\\\\n9&10&179\\\\\n15&7&134\n\\end{array}\n\\]\nThus the least positive such \\(m\\) is \\(110\\).",
+    "answer": "110"
+}

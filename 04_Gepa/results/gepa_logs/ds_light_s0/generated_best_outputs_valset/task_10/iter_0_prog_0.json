@@ -1,0 +1,4 @@
+{
+    "reasoning": "Label the 14 equally spaced positions around the circle. Diametrically opposite positions form \\(7\\) pairs.\n\nFor every man to stand opposite a woman, no diametrically opposite pair can contain two men; each pair can contain at most one man. Thus, we choose \\(5\\) of the \\(7\\) opposite pairs to contain one man each, and for each chosen pair choose one of the two positions for the man.\n\nNumber of favorable gender placements:\n\\[\n\\binom{7}{5}2^5=21\\cdot 32=672.\n\\]\n\nTotal ways to choose the \\(5\\) positions occupied by men:\n\\[\n\\binom{14}{5}=2002.\n\\]\n\nTherefore, the probability is\n\\[\n\\frac{672}{2002}=\\frac{48}{143}.\n\\]\nSo\n\\[\nm+n=48+143=191.\n\\]",
+    "answer": "191"
+}

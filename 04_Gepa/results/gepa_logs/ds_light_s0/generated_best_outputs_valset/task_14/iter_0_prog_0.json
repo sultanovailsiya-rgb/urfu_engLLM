@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the circumradius of square \\(ABCD\\) be \\(R\\), so its side length is \\(s=R\\sqrt2\\) and area is \\(s^2=2R^2\\).\n\nPlace the square on its circumcircle with opposite vertices \\(A,C\\) as endpoints of a diameter, and \\(B,D\\) as endpoints of the perpendicular diameter. If \\(P\\) makes angle \\(t\\) with that first diameter, then\n\n\\[\nPA\\cdot PC = 2R^2|\\sin t|=s^2|\\sin t|=56,\n\\]\nand\n\\[\nPB\\cdot PD = 2R^2|\\cos t|=s^2|\\cos t|=90.\n\\]\n\nSquaring and adding gives\n\\[\ns^4(\\sin^2 t+\\cos^2 t)=56^2+90^2.\n\\]\nThus\n\\[\ns^4=3136+8100=11236.\n\\]\nSince \\(11236=106^2\\), we have\n\\[\ns^2=106.\n\\]\n\nTherefore, the area of square \\(ABCD\\) is \\(106\\).",
+    "answer": "106"
+}

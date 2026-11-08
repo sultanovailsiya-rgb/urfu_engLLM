@@ -1,0 +1,4 @@
+{
+    "reasoning": "For each possible consecutive pair \\(\\{i,i+1\\}\\), force the nearby positions \\(i-1\\) and \\(i+2\\) to be excluded so that no additional consecutive pair appears. The remaining usable positions split into two paths of lengths\n\\[\n\\max(0,i-2)\\quad\\text{and}\\quad \\max(0,8-i).\n\\]\nLet \\(f(m)\\) be the number of subsets of a path of length \\(m\\) with no consecutive selected integers. Then\n\\[\nf(0)=1,\\quad f(1)=2,\\quad f(m)=f(m-1)+f(m-2).\n\\]\nThus\n\\[\nf(0),f(1),\\ldots,f(7)=1,2,3,5,8,13,21,34.\n\\]\nSumming over \\(i=1,\\ldots,9\\):\n\\[\n\\begin{aligned}\n& f(0)f(7)+f(0)f(6)+f(1)f(5)+f(2)f(4)+f(3)f(3)\\\\\n&\\quad +f(4)f(2)+f(5)f(1)+f(6)f(0)+f(7)f(0)\\\\\n&=34+21+26+24+25+24+26+21+34\\\\\n&=235.\n\\end{aligned}\n\\]\nEach subset with exactly one consecutive pair is counted exactly once by its unique pair.",
+    "answer": "235"
+}

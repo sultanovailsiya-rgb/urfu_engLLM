@@ -1,0 +1,4 @@
+{
+    "reasoning": "Fix Jen's chosen set of 4 numbers. The lottery randomly chooses 4 numbers from 10.\n\nIf exactly \\(k\\) of Jen's numbers are chosen, the number of possible lottery outcomes is\n\\[\n\\binom{4}{k}\\binom{6}{4-k}.\n\\]\nTotal outcomes:\n\\[\n\\binom{10}{4}=210.\n\\]\n\nJen wins a prize if at least 2 of her numbers are chosen. The number of favorable outcomes is\n\\[\n\\binom{4}{2}\\binom{6}{2}+\\binom{4}{3}\\binom{6}{1}+\\binom{4}{4}\\binom{6}{0}\n=6\\cdot 15+4\\cdot 6+1\n=90+24+1=115.\n\\]\nThe grand prize occurs only when all 4 of her numbers are chosen, which gives exactly \\(1\\) favorable outcome.\n\nThus,\n\\[\nP(\\text{grand prize}\\mid \\text{won a prize})\n=\\frac{1}{115}.\n\\]\nSo \\(m=1\\), \\(n=115\\), and\n\\[\nm+n=116.\n\\]",
+    "answer": "116"
+}

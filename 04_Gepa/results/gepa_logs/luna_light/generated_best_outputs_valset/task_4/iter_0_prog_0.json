@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let\n\\[\nP(x)=2x^2+ax+b,\\qquad Q(x)=-2x^2+cx+d.\n\\]\n\nUsing \\(P(16)=54\\) and \\(P(20)=53\\):\n\\[\nP(20)-P(16)=2(20^2-16^2)+4a=-1,\n\\]\nso\n\\[\n288+4a=-1\\implies a=-\\frac{289}{4}.\n\\]\nThen\n\\[\n54=2(16)^2+16\\left(-\\frac{289}{4}\\right)+b,\n\\]\ngiving \\(b=698\\).\n\nSimilarly, using \\(Q(16)=54\\) and \\(Q(20)=53\\):\n\\[\nQ(20)-Q(16)=-2(20^2-16^2)+4c=-1,\n\\]\nso\n\\[\n-288+4c=-1\\implies c=\\frac{287}{4}.\n\\]\nThen\n\\[\n54=-2(16)^2+16\\left(\\frac{287}{4}\\right)+d,\n\\]\ngiving \\(d=-582\\).\n\nTherefore,\n\\[\nP(0)+Q(0)=b+d=698-582=\\boxed{116}.\n\\]",
+    "answer": "\\[\n\\boxed{116}\n\\]"
+}

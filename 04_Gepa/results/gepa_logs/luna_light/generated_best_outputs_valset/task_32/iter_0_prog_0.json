@@ -1,0 +1,4 @@
+{
+    "reasoning": "If an odd prime \\(p\\) divides \\(n^4+1\\), then\n\\[\nn^4\\equiv -1\\pmod p,\n\\]\nso \\(n^8\\equiv1\\pmod p\\), while \\(n^4\\not\\equiv1\\pmod p\\). Thus \\(n\\) has order \\(8\\) modulo \\(p\\), implying \\(8\\mid p-1\\). The least possible odd prime is therefore \\(p=17\\). (The prime \\(2\\) does not work since \\(n^4+1\\) is never divisible by \\(4\\).)\n\nNow solve\n\\[\nx^4\\equiv -1\\pmod{17^2}=\\pmod{289}.\n\\]\nModulo \\(17\\), the roots are\n\\[\nx\\equiv 2,8,9,15\\pmod{17}.\n\\]\nLifting each root to modulo \\(289\\) gives\n\\[\nx\\equiv155,\\ 110,\\ 179,\\ 151\\pmod{289}.\n\\]\nThe least positive solution is \\(110\\). Indeed,\n\\[\n110^2\\equiv251\\equiv-38\\pmod{289},\n\\]\nso\n\\[\n110^4\\equiv(-38)^2=1444\\equiv-1\\pmod{289}.\n\\]",
+    "answer": "\\[\n\\boxed{110}\n\\]"
+}

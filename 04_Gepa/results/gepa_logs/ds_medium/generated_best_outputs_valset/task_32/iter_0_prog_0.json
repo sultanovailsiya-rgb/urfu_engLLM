@@ -1,0 +1,4 @@
+{
+    "reasoning": "For an odd prime \\(p\\), if \\(p^2\\mid n^4+1\\), then in particular\n\\[\nn^4\\equiv -1 \\pmod p.\n\\]\nA fourth root of \\(-1\\) modulo \\(p\\) exists only when \\(p\\equiv 1\\pmod 8\\). The least prime congruent to \\(1\\pmod 8\\) is\n\\[\np=17.\n\\]\nSince \\(17\\equiv1\\pmod8\\), such a solution exists modulo \\(17\\); by Hensel's lemma it lifts uniquely to a solution modulo \\(17^2=289\\).\n\nNow solve\n\\[\nm^4\\equiv -1\\pmod{289}.\n\\]\nModulo \\(17\\), the four fourth roots of \\(-1\\) are\n\\[\n2,\\ 8,\\ 9,\\ 15.\n\\]\nLifting each to modulo \\(289\\) gives the four roots\n\\[\n110,\\ 134,\\ 155,\\ 179.\n\\]\nChecking the least one:\n\\[\n110^2\\equiv 251\\equiv -38\\pmod{289},\n\\]\nso\n\\[\n110^4\\equiv (-38)^2=1444\\equiv -1\\pmod{289}.\n\\]\nThus the least positive \\(m\\) is \\(110\\).",
+    "answer": "\\[\n\\boxed{110}\n\\]"
+}

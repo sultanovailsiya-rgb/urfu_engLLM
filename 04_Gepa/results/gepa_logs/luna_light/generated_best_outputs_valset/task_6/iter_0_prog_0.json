@@ -1,0 +1,4 @@
+{
+    "reasoning": "Count the contribution of each element \\(x\\in\\{1,\\dots,n\\}\\) to \\(S_n\\). For \\(x\\) to be in \\(A\\cap B\\), the remaining parts of \\(A\\) and \\(B\\) are equal-sized subsets of the other \\(n-1\\) elements. Thus the number of such ordered pairs is\n\\[\n\\sum_{k=0}^{n-1}\\binom{n-1}{k}^2=\\binom{2n-2}{n-1}.\n\\]\nTherefore,\n\\[\nS_n=n\\binom{2n-2}{n-1}.\n\\]\n\nHence\n\\[\n\\frac{S_{2022}}{S_{2021}}\n=\\frac{2022}{2021}\\cdot\n\\frac{\\binom{4042}{2021}}{\\binom{4040}{2020}}\n=\\frac{2022}{2021}\\cdot\\frac{4042\\cdot4041}{2021^2}.\n\\]\nSince \\(4042=2\\cdot2021\\),\n\\[\n\\frac{S_{2022}}{S_{2021}}\n=\\frac{2\\cdot2022\\cdot4041}{2021^2}\n=\\frac{16,341,804}{4,084,441}.\n\\]\nThese numerator and denominator are relatively prime, so\n\\[\np+q=16,341,804+4,084,441=20,426,245.\n\\]\nThe remainder modulo \\(1000\\) is \\(\\boxed{245}\\).",
+    "answer": "245"
+}

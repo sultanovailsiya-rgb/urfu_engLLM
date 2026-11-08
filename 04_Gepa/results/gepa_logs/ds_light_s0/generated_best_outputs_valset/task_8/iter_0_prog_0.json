@@ -1,0 +1,4 @@
+{
+    "reasoning": "For each integer \\(n\\in A\\), the number of finite nonempty sets \\(B\\) of positive integers with \\(\\max(B)=n\\) is \\(2^{n-1}\\), since any subset of \\(\\{1,2,\\dots,n-1\\}\\) may be included with \\(n\\).\n\nThus\n\\[\n\\sum_{n\\in A} 2^{n-1}=2024.\n\\]\nWriting \\(2024\\) in binary:\n\\[\n2024=1024+512+256+128+64+32+8\n=2^{10}+2^9+2^8+2^7+2^6+2^5+2^3.\n\\]\nSo\n\\[\nn-1\\in\\{10,9,8,7,6,5,3\\},\n\\]\nmeaning\n\\[\nA=\\{11,10,9,8,7,6,4\\}.\n\\]\nThe sum of the elements of \\(A\\) is\n\\[\n11+10+9+8+7+6+4=55.\n\\]",
+    "answer": "55"
+}

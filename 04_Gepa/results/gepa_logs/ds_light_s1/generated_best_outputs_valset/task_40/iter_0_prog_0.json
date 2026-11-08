@@ -1,0 +1,4 @@
+{
+    "reasoning": "The tetrahedron is a disphenoid, so its vertices can be represented as\n\\[\n(4,\\tfrac52,2),\\quad (4,-\\tfrac52,-2),\\quad (-4,\\tfrac52,-2),\\quad (-4,-\\tfrac52,2).\n\\]\nUsing these coordinates, the volume is\n\\[\nV=\\frac{160}{3}.\n\\]\nEach face is congruent, with side lengths \\(\\sqrt{41},\\sqrt{80},\\sqrt{89}\\). Its area is\n\\[\nK=6\\sqrt{21},\n\\]\nso the total surface area is\n\\[\nS=4K=24\\sqrt{21}.\n\\]\nFor a tetrahedron, the inradius \\(r\\) satisfies\n\\[\nr=\\frac{3V}{S}.\n\\]\nThus\n\\[\nr=\\frac{3\\cdot \\frac{160}{3}}{24\\sqrt{21}}\n=\\frac{160}{24\\sqrt{21}}\n=\\frac{20}{3\\sqrt{21}}\n=\\frac{20\\sqrt{21}}{63}.\n\\]\nSo \\(m=20\\), \\(n=21\\), and \\(p=63\\). Therefore,\n\\[\nm+n+p=20+21+63=104.\n\\]",
+    "answer": "104"
+}

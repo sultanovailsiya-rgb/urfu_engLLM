@@ -1,0 +1,4 @@
+{
+    "reasoning": "There are 14 equally spaced positions, forming 7 diametrically opposite pairs.\n\nWe count favorable gender arrangements. For every man to be opposite a woman, 5 of the 7 opposite pairs must contain one man and one woman. The remaining 2 opposite pairs must contain only women, using the remaining 4 women.\n\nChoose the 5 mixed opposite pairs:\n\\[\n\\binom{7}{5}=21.\n\\]\nFor each mixed pair, choose which of the two positions is occupied by the man:\n\\[\n2^5=32.\n\\]\nThus the number of favorable gender arrangements is\n\\[\n21\\cdot 32=672.\n\\]\nThe total number of ways to place the 5 men among the 14 positions is\n\\[\n\\binom{14}{5}=2002.\n\\]\nSo the probability is\n\\[\n\\frac{672}{2002}=\\frac{336}{1001}=\\frac{48}{143}.\n\\]\nTherefore,\n\\[\nm+n=48+143=191.\n\\]",
+    "answer": "191"
+}

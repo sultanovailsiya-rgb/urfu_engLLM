@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the least number of apples be \\(a\\), and let the common difference be \\(d\\). The six numbers are\n\\[\na,\\ a+d,\\ a+2d,\\ a+3d,\\ a+4d,\\ a+5d.\n\\]\nSince the greatest number is double the least,\n\\[\na+5d=2a \\quad\\Rightarrow\\quad 5d=a.\n\\]\nThe sum of the six terms is\n\\[\n\\frac{6}{2}(a+2a)=3(3a)=9a.\n\\]\nGiven that the total is \\(990\\),\n\\[\n9a=990 \\quad\\Rightarrow\\quad a=110.\n\\]\nThus, the greatest number is \\(2a=220\\).",
+    "answer": "\\[\n\\boxed{220}\n\\]"
+}

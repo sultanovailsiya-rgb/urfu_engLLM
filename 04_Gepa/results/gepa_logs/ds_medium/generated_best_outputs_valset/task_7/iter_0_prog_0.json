@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the general term be\n\\[\n\\binom{\\binom{k}{2}}{2}.\n\\]\nWriting \\(m=\\binom{k}{2}=\\frac{k(k-1)}2\\), we get\n\\[\n\\binom{m}{2}\n=\\frac{m(m-1)}2\n=\\frac{k(k-1)(k^2-k-2)}8\n=\\frac{(k-2)(k-1)k(k+1)}8.\n\\]\nSince\n\\[\n\\binom{k+1}{4}=\\frac{(k+1)k(k-1)(k-2)}{24},\n\\]\nit follows that\n\\[\n\\binom{\\binom{k}{2}}{2}=3\\binom{k+1}{4}.\n\\]\nTherefore the sum is\n\\[\n3\\sum_{k=3}^{40}\\binom{k+1}{4}\n=3\\sum_{j=4}^{41}\\binom{j}{4}\n=3\\binom{42}{5}\n\\]\nby the hockey-stick identity.\n\nNow,\n\\[\n3\\binom{42}{5}\n=3\\cdot 850668\n=2552004.\n\\]\nThus the remainder modulo \\(1000\\) is\n\\[\n2552004 \\equiv 4 \\pmod{1000}.\n\\]",
+    "answer": "4"
+}

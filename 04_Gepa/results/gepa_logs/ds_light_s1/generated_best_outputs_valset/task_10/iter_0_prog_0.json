@@ -1,0 +1,4 @@
+{
+    "reasoning": "There are 14 equally spaced positions, forming 7 diametrically opposite pairs. For every man to stand opposite a woman, no opposite pair may contain two men. Thus, the 5 men must occupy 5 different opposite pairs.\n\nFavorable choices:\n- Choose 5 of the 7 opposite pairs: \\(\\binom{7}{5}\\).\n- For each chosen pair, choose which of the 2 positions the man occupies: \\(2^5\\).\n\nTotal possible gender placements:\n\\[\n\\binom{14}{5}\n\\]\n\nSo the probability is\n\\[\n\\frac{\\binom{7}{5}2^5}{\\binom{14}{5}}\n=\n\\frac{21\\cdot 32}{2002}\n=\n\\frac{672}{2002}\n=\n\\frac{48}{143}.\n\\]\nThus \\(m=48\\), \\(n=143\\), and\n\\[\nm+n=48+143=191.\n\\]",
+    "answer": "191"
+}

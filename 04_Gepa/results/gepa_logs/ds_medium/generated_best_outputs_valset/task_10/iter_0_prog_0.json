@@ -1,0 +1,4 @@
+{
+    "reasoning": "There are \\(14\\) equally spaced positions, forming \\(7\\) diametrically opposite pairs. We need every man to be opposite a woman, so no opposite pair can contain two men. Thus each of the \\(5\\) men must occupy one position in a distinct opposite pair, with a woman in the opposite position.\n\nChoose the \\(5\\) of the \\(7\\) opposite pairs that contain a man:\n\\[\n\\binom{7}{5}.\n\\]\nFor each chosen pair, choose which of the two positions is occupied by the man:\n\\[\n2^5.\n\\]\nSo the number of favorable gender arrangements is\n\\[\n\\binom{7}{5}2^5=21\\cdot 32=672.\n\\]\nThe total number of ways to place \\(5\\) men among \\(14\\) positions is\n\\[\n\\binom{14}{5}=2002.\n\\]\nTherefore the probability is\n\\[\n\\frac{672}{2002}=\\frac{48}{143}.\n\\]\nThus\n\\[\nm+n=48+143=191.\n\\]",
+    "answer": "191"
+}

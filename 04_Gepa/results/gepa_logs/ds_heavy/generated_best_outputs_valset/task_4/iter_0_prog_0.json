@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let \\(S(x)=P(x)+Q(x)\\). Since the \\(x^2\\)-terms have coefficients \\(2\\) and \\(-2\\), they cancel, so \\(S(x)\\) is linear. At the common points,\n\\[\nS(16)=54+54=108,\\qquad S(20)=53+53=106.\n\\]\nThe slope of \\(S\\) is\n\\[\n\\frac{106-108}{20-16}=\\frac{-2}{4}=-\\frac12.\n\\]\nThus\n\\[\nS(0)=108+\\left(-\\frac12\\right)(0-16)=108+8=116.\n\\]\nBut \\(S(0)=P(0)+Q(0)\\), so the desired value is \\(116\\).",
+    "answer": "\\(116\\)"
+}

@@ -1,0 +1,4 @@
+{
+    "reasoning": "For three labels \\(a<b<c\\), the three pairwise differences\n\\[\nb-a,\\quad c-b,\\quad c-a=(b-a)+(c-b)\n\\]\nmust all be prime.\n\nIf both \\(b-a\\) and \\(c-b\\) were odd primes, their sum would be an even number greater than \\(2\\), hence not prime. Therefore one of the two consecutive gaps must be \\(2\\). The other gap must be a prime \\(q\\) such that \\(q+2\\) is also prime.\n\nFor labels up to \\(20\\), the possible pairs are:\n\\[\n(q,q+2)=(3,5),(5,7),(11,13),(17,19).\n\\]\nFor each such pair, the span of the three labels is \\(q+2\\), and the gap of \\(2\\) can occur in either of the two positions. Thus for each \\(q\\), the count is\n\\[\n2(20-(q+2)).\n\\]\nSo the total is\n\\[\n2(15)+2(13)+2(7)+2(1)\n=30+26+14+2\n=72.\n\\]",
+    "answer": "72"
+}

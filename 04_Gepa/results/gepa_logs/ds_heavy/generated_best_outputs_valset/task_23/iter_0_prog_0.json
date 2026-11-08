@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the side of the triangle to which all circles are tangent be \\(AC\\), and let\n\\[\nS=\\cot\\frac A2+\\cot\\frac C2.\n\\]\nFor a chain of \\(n\\) circles of radius \\(r\\), each tangent to \\(AC\\), with consecutive circles tangent and the end circles tangent to \\(AB\\) and \\(BC\\), the length \\(AC\\) is\n\\[\nr\\bigl(2(n-1)+S\\bigr).\n\\]\nAlso, if the inradius of \\(\\triangle ABC\\) is \\(\\rho\\), then\n\\[\nAC=\\rho S.\n\\]\n\nUsing the two given arrangements:\n\\[\nAC=34(14+S)\n\\]\nand\n\\[\nAC=1(4046+S).\n\\]\nThus\n\\[\n34(14+S)=4046+S\n\\]\n\\[\n476+34S=4046+S\n\\]\n\\[\n33S=3570\n\\]\n\\[\nS=\\frac{1190}{11}.\n\\]\nThen\n\\[\nAC=4046+\\frac{1190}{11}\n=\\frac{45696}{11}.\n\\]\nSo the inradius is\n\\[\n\\rho=\\frac{AC}{S}\n=\\frac{\\frac{45696}{11}}{\\frac{1190}{11}}\n=\\frac{45696}{1190}\n=\\frac{192}{5}.\n\\]\nTherefore,\n\\[\nm+n=192+5=197.\n\\]",
+    "answer": "197"
+}

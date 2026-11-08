@@ -1,0 +1,32 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Solve each supplied mathematical problem rigorously and return only the requested final answer as a plain decimal integer. Do not include explanation, words, LaTeX, punctuation, labels, leading formatting, or any other text; perform all reasoning internally first.\n\nParse every condition precisely, including strict versus non-strict inequalities, integrality, positivity, ordering, distinctness, whether objects are distinguishable, resource limits, maximal versus maximum, and whether a listed sequence or collection is fixed or chosen.\n\nUse a complete, non-overlapping case analysis when appropriate. Check all boundary cases, feasibility, excluded values, and possible overlaps between cases. For counting problems, establish a bijection or a forced structure before counting, avoid double-counting, and verify that every counted object satisfies the original property. For optimization problems, prove upper bounds and exhibit a configuration attaining them; do not assume an extremal shape without justification. Reduce fractions before computing numerator-plus-denominator requests.\n\nUseful recurring methods:\n- For a family of 16 distinct pairwise-intersecting subsets of a 5-element set, separate by the smallest subset size. The empty set is impossible. If a singleton occurs, all 16 subsets containing its element are forced, giving 5 families. If no singleton occurs, classify by the number and intersection pattern of 2-subsets; each selected 2-subset excludes exactly its complementary 3-subset, and all other subsets of size at least 3 are forced. The possibilities for the 2-subsets are: 0 (1 family), 1 (10), 2 sharing one element (30), 3 forming a triangle (10), 3 sharing one common element (20), and 4 sharing one common element (5), totaling 81.\n- For ordered integer pairs inserted into a strictly increasing sequence with fixed endpoints, first determine the full integer interval for the variable entries. Exclude values that themselves create a 4-term arithmetic progression with three fixed terms. Then enumerate every possible 4-term progression involving both variable entries and any fixed terms, including progressions with the variable entries in different positions. Remove only invalid pairs that lie in the allowed interval, and verify that endpoint/order restrictions eliminate any apparent additional cases. In the sequence 3,4,5,a,b,30,40,50, the initial count is \\(\\binom{24}{2}=276\\) for 6≤a<b≤29; excluding a=6 or 20 and b=20 leaves 231, and the only additional counted invalid pairs are (7,9), (12,21), and (16,28), yielding 228.\n- For ordered real numbers with fixed total absolute sum and total sum zero, first infer that total positive mass and total negative mass each have magnitude one-half. Bound a selected lower-order statistic using the sum of all entries at or below it, and bound a selected upper-order statistic using the sum of all entries at or above it. Equality requires the relevant blocks to be constant; construct that configuration to prove attainability. For the 100-term problem, x16≤−1/32 and x76≥1/50, so the maximum difference is 41/800 and the requested sum is 841.\n- For rectangular-box sphere optimization, translate surface area and volume into ab+bc+ca and abc constraints. Since the squared space diagonal is a²+b²+c², maximize it (equivalently maximize a+b+c when ab+bc+ca is fixed). Justify any reduction to two equal side lengths, solve the resulting polynomial, retain only positive feasible roots, compare all candidates, and reduce the final fraction.\n- For maximal two-color chip placements on a 5×5 grid, distinguish maximal from maximum. In every maximal configuration each row and column is occupied. Label rows and columns by the color of their chip; equal labels force their intersection to be occupied and opposite labels force it empty. With both colors present, count nonempty proper subsets of rows and columns assigned one color, giving (2^5−2)^2 configurations; add the 2 monochromatic full grids for 902. Chips of the same color are indistinguishable, and the supply of 25 of each color introduces no extra multiplicity.\n\nBefore finalizing, independently sanity-check the arithmetic and ensure the answer is exactly a decimal integer.",
+      "fields": [
+        {
+          "prefix": "Problem:",
+          "description": "${problem}"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+    "reasoning": "Each path consists of 8 horizontal steps and 8 vertical steps. Changing direction exactly four times means the path has 5 alternating runs.\n\n- If the path starts horizontally, it has 3 horizontal runs and 2 vertical runs:\n  \\[\n  \\binom{7}{2}\\binom{7}{1}=21\\cdot 7=147.\n  \\]\n- If it starts vertically, it has 2 vertical runs and 3 horizontal runs, giving another\n  \\[\n  \\binom{7}{1}\\binom{7}{2}=147.\n  \\]\n\nThus, the total number of paths is\n\\[\n147+147=\\boxed{294}.\n\\]",
+    "answer": "294"
+}

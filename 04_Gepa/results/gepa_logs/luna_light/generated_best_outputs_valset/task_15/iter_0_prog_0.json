@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let \\(X\\) be the number of Jen\u2019s 4 chosen numbers that appear among the 4 randomly selected numbers.\n\nThe total number of possible random selections is\n\\[\n\\binom{10}{4}=210.\n\\]\n\nJen wins a prize when \\(X\\ge 2\\). The number of selections with exactly \\(k\\) matching numbers is\n\\[\n\\binom{4}{k}\\binom{6}{4-k}.\n\\]\n\nThus, the number of selections resulting in a prize is\n\\[\n\\binom{4}{2}\\binom{6}{2}+\\binom{4}{3}\\binom{6}{1}+\\binom{4}{4}\\binom{6}{0}\n=90+24+1=115.\n\\]\n\nThe grand prize occurs in exactly one selection, namely when all four of Jen\u2019s numbers are selected. Therefore,\n\\[\nP(\\text{grand prize}\\mid \\text{prize})=\\frac{1}{115}.\n\\]\n\nHence \\(m=1\\), \\(n=115\\), and\n\\[\nm+n=116.\n\\]",
+    "answer": "\\[\n116\n\\]"
+}

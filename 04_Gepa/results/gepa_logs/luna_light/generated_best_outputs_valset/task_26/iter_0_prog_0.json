@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let a position be **losing** if the player whose turn it is cannot force a win, and **winning** otherwise.\n\nWith moves of 1 or 4 tokens:\n\n- \\(0\\) is losing.\n- \\(1\\) is winning.\n- \\(2\\) is losing, since the only move leaves \\(1\\), a winning position.\n- \\(3\\) is winning.\n- \\(4\\) is winning.\n- \\(5\\) is losing, since removing 1 leaves \\(4\\) and removing 4 leaves \\(1\\), both winning positions.\n\nThus the pattern repeats every 5 tokens:\n\\[\n\\text{losing positions are } n\\equiv 0 \\text{ or }2\\pmod 5.\n\\]\n\nFor \\(1\\le n\\le 2024\\):\n\n- Multiples of 5: \\(\\lfloor 2024/5\\rfloor=404\\).\n- Numbers congruent to 2 modulo 5: \\(2,7,\\ldots,2022\\), giving \\(405\\) numbers.\n\nTherefore, the total number of values of \\(n\\) for which Bob can guarantee a win is\n\\[\n404+405=809.\n\\]",
+    "answer": "809"
+}

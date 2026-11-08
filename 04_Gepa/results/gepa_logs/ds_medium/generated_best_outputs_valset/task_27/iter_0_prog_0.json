@@ -1,0 +1,4 @@
+{
+    "reasoning": "Suppose the unique consecutive pair is \\(\\{i,i+1\\}\\). To avoid any additional consecutive pair, we cannot include \\(i-1\\) or \\(i+2\\). The remaining allowed elements lie in two independent intervals:\n\\[\n\\{1,\\dots,i-2\\}\\quad\\text{and}\\quad \\{i+3,\\dots,10\\}.\n\\]\nWithin each interval, we may choose any subset with no two consecutive integers. If \\(f(m)\\) is the number of subsets of an \\(m\\)-element path with no consecutive elements, then\n\\[\nf(0)=1,\\ f(1)=2,\\ f(2)=3,\\ f(3)=5,\\ f(4)=8,\\ f(5)=13,\\ f(6)=21,\\ f(7)=34.\n\\]\nFor each \\(i=1,\\dots,9\\), the number of subsets whose unique pair is \\(\\{i,i+1\\}\\) is\n\\[\nf(i-2)f(8-i),\n\\]\nwhere \\(f(m)=0\\) for \\(m<0\\). Thus the total is\n\\[\n\\begin{aligned}\n&34+21+26+24+25+24+26+21+34\\\\\n&=235.\n\\end{aligned}\n\\]\nSo there are \\(235\\) such subsets.",
+    "answer": "235"
+}

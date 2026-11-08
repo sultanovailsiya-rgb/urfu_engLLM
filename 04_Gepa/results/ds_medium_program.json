@@ -1,0 +1,32 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Solve the given competition-style mathematics problem. Provide a concise, logically complete step-by-step solution, using exact arithmetic and checking all domain constraints such as base-digit limits, nonzero leading digits, nonnegative or positive integer restrictions, ordering or distinctness, and bounds. For symmetric expressions with a fixed sum, consider centering variables or using identities such as (a+b+c)(ab+bc+ca)-3abc. For counting triples with an 'at least one' condition, use inclusion-exclusion. For base-conversion problems, write both representations in expanded form, equate them, and verify the resulting digits.\n\nFinal answer format: the final answer must be a valid plain integer and nothing else. Do not use LaTeX, dollar signs, boxed notation, commas, units, periods, or explanatory words. For example, write 227, not a boxed or formatted version of 227. If the answer is negative, include a leading minus sign. If the response uses separate reasoning and answer fields, put the full step-by-step reasoning in the reasoning field and put only the bare integer in the answer field.",
+      "fields": [
+        {
+          "prefix": "Problem:",
+          "description": "${problem}"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the circumcircle of square \\(ABCD\\) have radius \\(R\\), and place the square with vertices at angles \\(0,\\frac\\pi2,\\pi,\\frac{3\\pi}{2}\\) on the circle. Let \\(P\\) be at angle \\(\\theta\\).\n\nFor opposite vertices \\(A,C\\), the chord-length formula gives\n\\[\nPA\\cdot PC=2R^2|\\sin\\theta|.\n\\]\nThus\n\\[\n2R^2|\\sin\\theta|=56 \\implies R^2|\\sin\\theta|=28.\n\\]\n\nSimilarly, for opposite vertices \\(B,D\\),\n\\[\nPB\\cdot PD=2R^2|\\cos\\theta|.\n\\]\nThus\n\\[\n2R^2|\\cos\\theta|=90 \\implies R^2|\\cos\\theta|=45.\n\\]\n\nSquaring and adding,\n\\[\nR^4(\\sin^2\\theta+\\cos^2\\theta)=28^2+45^2=784+2025=2809.\n\\]\nSo\n\\[\nR^2=53.\n\\]\n\nThe side length of the square is \\(R\\sqrt2\\), so its area is\n\\[\n(R\\sqrt2)^2=2R^2=2\\cdot53=106.\n\\]",
+    "answer": "\\[\n\\boxed{106}\n\\]"
+}

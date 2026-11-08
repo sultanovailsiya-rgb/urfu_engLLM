@@ -1,0 +1,4 @@
+{
+    "reasoning": "Place \\(B=(0,0)\\), \\(C=(9,0)\\). Since \\(AB=5\\) and \\(AC=10\\), solving gives\n\\[\nA=\\left(\\frac13,\\frac{4\\sqrt{14}}3\\right).\n\\]\nThe circumcircle of \\(\\triangle ABC\\) has equation\n\\[\nx^2+y^2-9x-\\frac{33}{2\\sqrt{14}}y=0.\n\\]\nThe tangents at \\(B\\) and \\(C\\) meet at\n\\[\nD=\\left(\\frac92,-\\frac{27\\sqrt{14}}{11}\\right).\n\\]\nNow compute\n\\[\nAD=\\frac{325}{22},\\qquad BD=\\frac{225}{22}.\n\\]\nBy power of point from \\(D\\),\n\\[\nDB^2=DP\\cdot DA.\n\\]\nThus\n\\[\n\\frac{DP}{DA}=\\frac{DB^2}{DA^2}\n=\\left(\\frac{225}{325}\\right)^2\n=\\left(\\frac9{13}\\right)^2\n=\\frac{81}{169}.\n\\]\nSo\n\\[\nAP=AD-DP=AD\\left(1-\\frac{81}{169}\\right)\n=\\frac{325}{22}\\cdot\\frac{88}{169}\n=\\frac{100}{13}.\n\\]\nTherefore \\(m=100\\), \\(n=13\\), and\n\\[\nm+n=113.\n\\]",
+    "answer": "113"
+}

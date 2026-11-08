@@ -1,0 +1,4 @@
+{
+    "reasoning": "Fix Jen\u2019s chosen set of 4 numbers. The lottery randomly chooses 4 numbers from the 10 numbers.\n\nThe grand prize occurs only if all 4 randomly chosen numbers match Jen\u2019s 4 numbers. There is exactly\n\\[\n\\binom{4}{4}\\binom{6}{0}=1\n\\]\nsuch outcome.\n\nShe wins a prize if at least 2 of the randomly chosen numbers match hers. The number of favorable outcomes is\n\\[\n\\binom{4}{2}\\binom{6}{2}+\\binom{4}{3}\\binom{6}{1}+\\binom{4}{4}\\binom{6}{0}\n=90+24+1=115.\n\\]\nThus, given that she won a prize, the probability that she won the grand prize is\n\\[\n\\frac{1}{115}.\n\\]\nSo \\(m=1\\), \\(n=115\\), and\n\\[\nm+n=1+115=116.\n\\]",
+    "answer": "116"
+}

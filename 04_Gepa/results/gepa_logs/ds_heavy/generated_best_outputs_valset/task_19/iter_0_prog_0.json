@@ -1,0 +1,4 @@
+{
+    "reasoning": "A length-16 path from the lower-left to the upper-right corner of an \\(8\\times 8\\) grid must consist of exactly \\(8\\) right moves and \\(8\\) up moves. Such a path is determined by a binary sequence of \\(16\\) moves with \\(8\\) R's and \\(8\\) U's. Changing direction exactly four times means the sequence has exactly \\(5\\) runs.\n\nThe runs must alternate. There are two cases:\n\n1. Start and end with R: \\(R\\,U\\,R\\,U\\,R\\).  \n   - Split \\(8\\) R's into \\(3\\) positive runs: \\(\\binom{8-1}{3-1}=\\binom{7}{2}=21\\).  \n   - Split \\(8\\) U's into \\(2\\) positive runs: \\(\\binom{8-1}{2-1}=7\\).  \n   Total: \\(21\\cdot 7=147\\).\n\n2. Start and end with U: similarly, \\(147\\) paths.\n\nThus the total number is \\(147+147=294\\).",
+    "answer": "294"
+}

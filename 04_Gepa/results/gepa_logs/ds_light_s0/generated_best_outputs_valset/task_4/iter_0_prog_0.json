@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let \\(R(x)=P(x)+Q(x)\\). Since \\(P\\) has leading coefficient \\(2\\) and \\(Q\\) has leading coefficient \\(-2\\), the \\(x^2\\) terms cancel, so \\(R(x)\\) is linear.\n\nBoth graphs pass through \\((16,54)\\) and \\((20,53)\\), so\n\\[\nR(16)=P(16)+Q(16)=54+54=108\n\\]\nand\n\\[\nR(20)=P(20)+Q(20)=53+53=106.\n\\]\nThus \\(R(x)\\) is the line through \\((16,108)\\) and \\((20,106)\\). Its slope is\n\\[\n\\frac{106-108}{20-16}=-\\frac{1}{2}.\n\\]\nTherefore,\n\\[\nR(0)=108+\\left(-\\frac12\\right)(0-16)=108+8=116.\n\\]\nSo \\(P(0)+Q(0)=116\\).",
+    "answer": "\\(116\\)"
+}

@@ -1,0 +1,4 @@
+{
+    "reasoning": "For an odd prime \\(p\\), the congruence\n\\[\nn^4\\equiv -1 \\pmod p\n\\]\nhas a solution only when \\(p\\equiv 1\\pmod 8\\). Indeed, the multiplicative group modulo \\(p\\) is cyclic of order \\(p-1\\), and an element whose fourth power is \\(-1\\) must have order \\(8\\).\n\nThe least prime congruent to \\(1\\pmod 8\\) is\n\\[\np=17.\n\\]\nSince the derivative of \\(x^4+1\\) is \\(4x^3\\not\\equiv 0\\pmod{17}\\) at any solution, each solution modulo \\(17\\) lifts uniquely to a solution modulo \\(17^2=289\\).\n\nModulo \\(17\\), the solutions are\n\\[\nx\\equiv 2,8,9,15 \\pmod{17}.\n\\]\nLifting them to modulo \\(289\\) gives the four roots\n\\[\nx\\equiv 110,134,155,179 \\pmod{289}.\n\\]\nThe least positive one is \\(110\\). Indeed,\n\\[\n110^4+1=146410001=289\\cdot 506609,\n\\]\nso \\(17^2\\mid 110^4+1\\).",
+    "answer": "\\[\n\\boxed{110}\n\\]"
+}

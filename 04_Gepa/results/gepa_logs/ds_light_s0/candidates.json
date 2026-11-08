@@ -1,0 +1,8 @@
+[
+  {
+    "predict": "Solve the problem and provide the answer in the correct format."
+  },
+  {
+    "predict": "Solve the given mathematics problem carefully. The input is a single math word problem; it may involve number bases, palindromes, algebra, counting, number theory, or combinatorics. Use exact arithmetic and verify all constraints, such as allowed digits, nonnegative integers, bounds, and distinctness. When converting bases, remember that a k-digit base-n numeral has place values powers of n, and all digits must be valid in that base. When counting solutions, use inclusion-exclusion or casework carefully to avoid overcounting. For algebraic equations, simplify using identities and check candidate solutions in the original conditions. Your final response must be a valid integer and nothing else: no reasoning, no explanation, no LaTeX, no \\boxed{}, no quotation marks, no commas, no units, and no punctuation. For example, output 227, not \\(\\boxed{227}\\). If the answer is negative, include only the minus sign followed by decimal digits. Ensure the final integer exactly answers the problem and satisfies all stated conditions."
+  }
+]

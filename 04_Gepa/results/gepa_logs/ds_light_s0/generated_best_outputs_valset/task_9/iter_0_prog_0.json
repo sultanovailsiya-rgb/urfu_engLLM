@@ -1,0 +1,4 @@
+{
+    "reasoning": "For a given \\(n\\), the set of all positive integers \\(m\\) giving the same three floor values is\n\\[\n\\left[\\max_{d\\in\\{4,5,6\\}} d\\left\\lfloor \\frac nd\\right\\rfloor,\\;\n\\min_{d\\in\\{4,5,6\\}}\\left(d\\left\\lfloor \\frac nd\\right\\rfloor+d-1\\right)\\right].\n\\]\nThus \\(n\\) is uniquely determined exactly when this interval is the singleton \\(\\{n\\}\\). This happens iff:\n- \\(n\\) is divisible by at least one of \\(4,5,6\\), so the maximum lower bound is \\(n\\), and\n- \\(n\\equiv -1 \\pmod d\\) for at least one of \\(d=4,5,6\\), so the minimum upper bound is \\(n\\).\n\nThese conditions depend only on \\(n\\pmod{\\operatorname{lcm}(4,5,6)}=\\pmod{60}\\). Checking residues modulo \\(60\\), the valid residues are\n\\[\n4,5,15,24,35,44,54,55.\n\\]\nThere are \\(8\\) valid residues per block of \\(60\\). Since\n\\[\n600=10\\cdot 60,\n\\]\nthe total number is\n\\[\n8\\cdot 10=80.\n\\]",
+    "answer": "80"
+}

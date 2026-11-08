@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let \\(a=BC=219,\\ b=CA,\\) and \\(c=AB\\). For a point on the boundary of a triangle, the splitting line is obtained by joining that point to the point on the opposite boundary arc that is at half the total perimeter.\n\nApplying this to the midpoints \\(M\\) of \\(AB\\) and \\(N\\) of \\(AC\\), and using coordinates with \\(BC\\) as the horizontal axis, one can express the direction vectors of the two splitting lines in terms of \\(a,b,c\\). Imposing that the angle between these two lines is \\(30^\\circ\\), so that\n\\[\n\\tan^2 30^\\circ=\\frac13,\n\\]\nand simplifying with the law of cosines gives\n\\[\n(b-126)^2+(c-127)^2=0.\n\\]\nHence\n\\[\nb=126,\\qquad c=127.\n\\]\nThese values satisfy the triangle inequalities, so the perimeter is\n\\[\na+b+c=219+126+127=472.\n\\]",
+    "answer": "\\[\n\\boxed{472}\n\\]"
+}

@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the least number of apples be \\(a\\). Since the greatest number is double the least, the greatest is \\(2a\\).\n\nFor an arithmetic sequence with six terms, the sum is\n\\[\n\\frac{6}{2}(a+2a)=3(3a)=9a.\n\\]\nGiven that the total is \\(990\\),\n\\[\n9a=990 \\implies a=110.\n\\]\nTherefore, the greatest number of apples is\n\\[\n2a=220.\n\\]",
+    "answer": "\\(220\\)"
+}

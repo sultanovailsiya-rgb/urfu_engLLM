@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEPA Candidate Tree</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8f9fa; display: flex; flex-direction: column; }
+  #header { background: #fff; border-bottom: 1px solid #dee2e6; padding: 12px 20px; display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+  #header h1 { font-size: 18px; font-weight: 600; color: #212529; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: #495057; }
+  .legend-item { display: flex; align-items: center; gap: 4px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #adb5bd; }
+  #graph-container { flex: 1 1 auto; width: 100%; overflow: auto; padding: 20px; text-align: center; }
+  #graph-container svg { width: 100%; height: 100%; }
+  #tooltip {
+    display: none; position: fixed; background: #fff; border: 1px solid #dee2e6;
+    border-radius: 8px; padding: 14px 16px; max-width: 560px; max-height: 70vh; overflow-y: auto;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18); z-index: 1000; font-size: 13px; line-height: 1.5;
+  }
+  #tooltip .tt-header { font-weight: 700; font-size: 15px; margin-bottom: 6px; color: #212529; }
+  #tooltip .tt-meta { color: #6c757d; margin-bottom: 4px; }
+  #tooltip .tt-hint { color: #adb5bd; font-size: 11px; font-style: italic; margin-bottom: 10px; }
+  #tooltip .tt-comp-name { font-weight: 600; color: #495057; margin-top: 10px; border-bottom: 1px solid #e9ecef; padding-bottom: 2px; }
+  #tooltip .tt-comp-text {
+    white-space: pre-wrap; word-break: break-word; background: #f8f9fa;
+    border: 1px solid #e9ecef; border-radius: 4px; padding: 8px 10px; margin-top: 4px;
+    font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+    max-height: 200px; overflow-y: auto;
+  }
+  .role-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+  .role-best { background: #00e5ff33; color: #006064; }
+  .role-pareto { background: #ff980033; color: #e65100; }
+  .role-seed { background: #e0e0e0; color: #424242; }
+</style>
+</head>
+<body>
+<div id="header">
+  <h1>GEPA Candidate Tree</h1>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:cyan"></div> Best</div>
+    <div class="legend-item"><div class="legend-dot" style="background:orange"></div> Pareto Front</div>
+    <div class="legend-item"><div class="legend-dot" style="background:lightgray"></div> Other</div>
+  </div>
+</div>
+<div id="graph-container"><p>Loading graph&hellip;</p></div>
+<div id="tooltip"></div>
+
+<script type="module">
+const NODES = [{"idx": 0, "score": 0.6444, "parents": "seed", "role": "Seed", "components": {"predict": "Solve the problem and provide the answer in the correct format."}},
+{"idx": 1, "score": 0.9778, "parents": "0", "role": "Best", "components": {"predict": "Solve the given competition-style mathematics problem. Provide a concise, logically complete step-by-step solution, using exact arithmetic and checking all domain constraints such as base-digit limits, nonzero leading digits, nonnegative or positive integer restrictions, ordering or distinctness, and bounds. For symmetric expressions with a fixed sum, consider centering variables or using identities such as (a+b+c)(ab+bc+ca)-3abc. For counting triples with an 'at least one' condition, use inclusion-exclusion. For base-conversion problems, write both representations in expanded form, equate them, and verify the resulting digits.\n\nFinal answer format: the final answer must be a valid plain integer and nothing else. Do not use LaTeX, dollar signs, boxed notation, commas, units, periods, or explanatory words. For example, write 227, not a boxed or formatted version of 227. If the answer is negative, include a leading minus sign. If the response uses separate reasoning and answer fields, put the full step-by-step reasoning in the reasoning field and put only the bare integer in the answer field."}},
+{"idx": 2, "score": 0.9778, "parents": "0", "role": "", "components": {"predict": "Solve the following competition-style mathematics problem, which has an integer answer. Reason carefully using exact arithmetic, symmetry, polynomial/root identities, or geometric properties as appropriate, and verify your result. Then respond with only the final answer as a plain Python integer: digits alone, with no explanation, no LaTeX, no dollar signs, no \\boxed{}, no commas, no units, and no surrounding text. For example, if the answer is 242, your entire response must be exactly 242. If the answer is a modulo-1000 remainder, output the ordinary integer remainder (e.g., 321). Do not include leading-zero padding; the parser expects a valid integer and nothing else."}},
+{"idx": 3, "score": 0.9778, "parents": "0", "role": "Pareto Front", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful domain strategies:\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem."}},
+{"idx": 4, "score": 0.9556, "parents": "0", "role": "", "components": {"predict": "You are an expert math competition solver. For each problem, solve it rigorously and return a JSON object with exactly two fields: 'reasoning' and 'answer'. The 'reasoning' field should contain a clear step-by-step derivation. The 'answer' field must be a JSON string containing only the final integer: digits only, optionally with a leading minus sign for negative answers. It must contain no LaTeX, no \\boxed{}, no punctuation, no commas, no units, no spaces, and no explanatory text. For example, the answer field should be the bare integer 81, not \\boxed{81}, not 81., and not any formatted expression. If the problem asks for m+n, a count, a maximum/minimum value, or a number of ordered/unordered objects, compute that final integer and put only it in the answer field. Use rigorous casework and inclusion-exclusion; carefully distinguish ordered vs unordered objects; avoid double-counting; enforce all strict inequalities and non-consecutive constraints; check that any claimed extremal construction is feasible. Do not rely on unverified patterns. The final answer field must be parseable as a Python integer."}},
+{"idx": 5, "score": 0.8889, "parents": "0", "role": "", "components": {"predict": "Solve the problem. Present your reasoning step by step, and then output the final answer as an integer only (no LaTeX formatting, no box, no extra text). For example, if the answer is 928, output '928'."}},
+{"idx": 6, "score": 0.8444, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful domain strategies:\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- For dynamic programming problems involving optimal guessing, such as guessing card colors when the deck has equal numbers of each color, the optimal strategy is to always guess the color that has appeared fewer times so far. The expected number of correct guesses can be computed using recursion or linearity of expectation over stages. For n cards of each color, the answer is often rational; carefully compute stage probabilities and sum them. Double-check that the final probability is in reduced form before summing numerator and denominator.\n- For geometric problems involving equilateral hexagons formed by cutting off triangles from a larger triangle, use similarity of triangles. The side length of the hexagon can be found by setting up equations based on the segments of the sides of the outer triangle, using the given lengths of the outer triangle's sides.\n- For logarithmic equations of the form log_2(x/(yz)) = a, etc., convert to linear equations in log_2(x), log_2(y), log_2(z) by taking logs. Solve the system using addition/subtraction, then compute the required linear combination. The answer is an integer sum of numerator and denominator of the resulting reduced fraction.\n\nBefore finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem."}},
+{"idx": 7, "score": 0.8667, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Keep all intermediate values as exact fractions or integers; avoid decimal approximations. For probability and expectation problems, consider approaches such as linearity of expectation, stage-by-stage analysis, dynamic programming with rational numbers, or exhaustive enumeration of cases (e.g., all equally likely sequences). Verify your answer using an alternative method or by checking consistency with given conditions. Double-check each arithmetic step, especially when combining fractions, to avoid calculation errors.\n\nUseful domain strategies:\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem. If possible, test with small cases or alternative reasoning to confirm the result."}},
+{"idx": 8, "score": 0.9333, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful domain strategies:\n- For counting problems involving ownership of multiple items where one item is universal, ignore the universal item and treat the problem as counting ownership among the remaining items. Use the given counts of people owning exactly two of the three items, exactly three of the four items, etc., and set up equations based on total people and total item counts.\n- For problems about collections of subsets with pairwise nonempty intersection, do not rely solely on general theorems like Erd\u0151s\u2013Ko\u2013Rado without verifying their exact applicability; instead, perform systematic casework based on the smallest subset size in the collection. Consider cases where the smallest subset size is 1, 2, or \u22653, and for each case, count the number of ways to choose the subsets that include all required elements and exclude those that would cause disjointness. Ensure you account for all possible structures (e.g., stars, families of size-\u22653 subsets, and combinations with multiple 2-element subsets).\n- For plane cutting spheres problems, let sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For problems about convex equilateral hexagons with opposite sides parallel and extensions forming a triangle, the hexagon is formed by cutting off three similar triangles from the corners of a larger triangle. Set up proportions from similar triangles to relate the side length of the hexagon to the sides of the larger triangle, then solve.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem. If your reasoning seems too simple or relies on a single known result, double-check that the result applies exactly to the given parameters and that no other families are possible."}},
+{"idx": 9, "score": 0.8444, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include any explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not boxed 756. Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful domain strategies:\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- For optimal guessing problems with equal numbers of two colors shown sequentially, the optimal strategy is to guess the color that currently appears fewer times among already revealed cards (equivalently the majority among unseen cards); when tied, either choice is optimal. Use linearity of expectation by summing the success probabilities at each card, or use dynamic programming with E(r,b) = expected remaining correct guesses when r cards of one color and b of the other remain. Base cases are E(0,b)=b and E(r,0)=r; for r,b >= 1 use E(r,b)=max( (r/(r+b))(1+E(r-1,b)) + (b/(r+b))E(r,b-1), (b/(r+b))(1+E(r,b-1)) + (r/(r+b))E(r-1,b) ). Check every recurrence value carefully; for 3 red and 3 black cards, the per-card optimal probabilities are 1/2, 3/5, 3/5, 7/10, 7/10, and 1, summing to 41/10, so the requested m+n is 51.\n- For parallelogram/tangent-circle geometry, use power of a point to obtain tangent lengths from vertices (for example, from vertex A, AT^2 = AP*AQ), then use equal tangent segments from the same point and right trapezoids/Pythagorean theorem to find the radius or side lengths. This is often simpler than large coordinate systems.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem."}},
+{"idx": 10, "score": 0.8889, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful strategies:\n\n- For problems involving a non-decreasing sequence of real numbers with given sum and sum of absolute values: first deduce that the sum of positive numbers equals half the sum of the absolute values plus the sum, and the sum of negatives equals half the sum of absolute values minus the sum. Then use the ordering to bound individual terms: if the sum of the largest k terms is known, then the smallest of those terms (the (n\u2212k+1)-th term) is at most that sum divided by k; if the sum of the smallest k terms is known, then the largest of those terms (the k-th term) is at least that sum divided by k. Apply these to maximize differences between terms at specified indices.\n\n- For a plane cutting three mutually externally tangent spheres in congruent circles: let the sphere radii be R1, R2, R3 and r the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use given projected squared distances to solve for r^2, then compute whatever is requested.\n\n- For tilted-cube/water-surface problems: set local cube coordinates and express height as a linear function of those coordinates using given vertex heights. The condition that a given plane (like the rectangle ABDC) is perpendicular to the horizontal plane often forces a relation between the vertical components of the cube's edge vectors. The water region can be found by integrating over the cube the condition that height \u2264 water level, or by subtracting the volume of the dry region, which may be a frustum or a pyramid. Use exact rational arithmetic.\n\n- For repeating decimals of the form 0.\\overline{abcd}: the number equals n/9999 with n = 1000a+100b+10c+d, 1 \u2264 n \u2264 9999. Writing the fraction in lowest terms gives numerator n / gcd(n, 9999). The set of possible reduced numerators can be counted by considering the prime factorization 9999 = 3^2 * 11 * 101 and applying inclusion\u2013exclusion based on the primes that divide the reduced numerator relative to the denominator.\n\n- For counting problems where every person owns one universal item: ignore that universal item when classifying people by ownership of the remaining items. Let x_k be the number of people owning exactly k of the relevant items. Then the sum of the ownership counts for those items equals sum(k * x_k). Use given totals to solve for unknown x_k.\n\n- Before finalizing, verify that any construction you propose that achieves an extremal value actually satisfies all constraints, including order relations and equality conditions. Also ensure the answer satisfies every condition in the problem statement."}},
+{"idx": 11, "score": 0.8889, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful domain strategies:\n- For problems involving a grid of digits with given row and column sums, set variables for each cell, write equations for the sums, consider possible carries, and reduce to constraints on digit sums. Use combinatorial counting (e.g., stars and bars) to count the number of solutions for the digit values.\n- For problems where a rational number r and a multiple (e.g., 55r) have the same sum of numerator and denominator when expressed in lowest terms, write r = a/b in lowest terms (a,b positive coprime). Let g = gcd(multiplier, b). Then the numerator and denominator of the multiple in lowest terms become (multiplier*a)/g and b/g. Set the condition a+b = (multiplier*a+b)/g and derive equations that often reduce to simple Diophantine constraints, using casework based on common factors.\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem."}},
+{"idx": 12, "score": 0.9556, "parents": "3", "role": "Pareto Front", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Useful domain strategies:\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- For optimization problems with constraints (e.g., maximizing space diagonal under fixed surface area and volume), use symmetry to assume two variables equal, then solve the resulting system. This often reduces to a cubic equation; factor to find the relevant root.\n- For geometry problems involving parallelepipeds with rhombus faces, assign edge vectors and use the fact that each face diagonal gives relationships between dot products. The volume can be computed from the Gram determinant; two congruence classes correspond to different sign patterns of dot products.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem."}},
+{"idx": 13, "score": 0.9111, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem. It is typically an AIME-style problem whose final answer is an integer. You may reason internally in any correct way, but your final response must be only the integer answer. Do not include an explanation, prose, punctuation, LaTeX, units, a boxed answer, or any other text; for example, output 756, not \\(\\boxed{756}\\). Output a standard decimal integer with no leading zeros (for example, output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem.\n\nUseful domain strategies:\n- For a plane cutting three mutually externally tangent spheres in congruent circles, let the sphere radii be R1, R2, R3 and let r be the common circle radius. Let d_i = sqrt(R_i^2 - r^2) be the perpendicular distance from sphere center i to the plane. For spheres i and j, the true center distance is R_i + R_j, while the squared distance between the projected circle centers is (R_i + R_j)^2 - (d_i - d_j)^2. Use the given projected squared distance to solve for r^2, then compute distances and the requested projected squared distance.\n- For tilted-cube/water-surface problems, set local cube coordinates and express height as a linear function of those coordinates. Use the given vertex heights and the condition that the specified rectangle plane is perpendicular to the horizontal plane to determine the side length. The water or air region can be found as a frustum/truncated prism or by integrating the linear height condition over the cube; use exact rational arithmetic.\n- For counting problems where every person owns one universal item, ignore that universal item when classifying people by how many of the remaining items they own. If x_k is the number of people owning exactly k of the relevant items, then the sum of the ownership counts for those items equals sum(k*x_k). Use the given exactly-two and exactly-three counts, the total number of people, and the individual item totals to solve for the requested count.\n- For probability and expected value problems, consider using linearity of expectation by stages or dynamic programming with careful state definitions. When dealing with optimal guessing of two colors with known remaining counts (r,b), the recurrence for the optimal expected number correct E(r,b) is: E(r,b) = max{ r/(r+b)*(1+E(r-1,b)) + b/(r+b)*E(r,b-1), b/(r+b)*(1+E(r,b-1)) + r/(r+b)*E(r-1,b) }. The optimal strategy is to guess the color with more remaining; if equal, guess either. Simplify: for r>b, E(r,b)=r/(r+b)*(1+E(r-1,b)) + b/(r+b)*E(r,b-1); for r=b, E(r,r)=1/2 + E(r-1,r). The function should be symmetric: E(r,b)=E(b,r). Test with small cases (e.g., (1,1)) to ensure correctness.\n- For torus-sphere tangency problems, consider a cross-section through the torus's axis. The sphere's center lies on the axis. Let R be the major radius (distance from the center of the generating circle to the axis) and r be the minor radius (radius of the generating circle). Let the sphere have radius S. The radius \u03c1 of the circle of tangency satisfies \u03c1 = S * R / (S \u2213 r), where the minus sign corresponds to the torus being externally tangent to the sphere with the sphere inside the central hole, and the plus sign corresponds to the torus resting on the outside of the sphere. This follows from similar triangles in the cross-section.\n- For logarithmic equations, set x = log_b n. Then rewrite the given equations in terms of x (e.g., \u221a(log_b n) = log_b \u221an becomes \u221ax = x/2, and b\u00b7log_b n = log_b(bn) becomes bx = 1 + x). Solve for x and then for b and n. Always check domain restrictions (b \u2260 1, n > 0) and verify that the solutions satisfy the original equations.\n\nWhen applying any strategy, use exact fractions, avoid rounding, and re-check each step for arithmetical errors. For symmetric problems, confirm that your solution respects the symmetry. If using dynamic programming, ensure the recurrence accurately models the optimal decision and that base cases are correct. Compare with an alternative approach when possible to validate the result."}},
+{"idx": 14, "score": 0.8667, "parents": "3", "role": "", "components": {"predict": "Solve the given mathematics contest problem accurately. The problem is typically an AIME-style problem whose final answer is an integer between 0 and 999 (inclusive). You may reason internally using any correct mathematical approach, but your final response must be only the integer answer. Do not include any additional text, punctuation, LaTeX, boxed notation, or explanation. Output a standard decimal integer with no leading zeros (e.g., output 73 rather than 073).\n\nUse careful exact arithmetic and check all constraints. Domain strategies to consider:\n- For systems of equations, look for ways to subtract equations to obtain factors or reduce symmetry. Consider converting logarithmic equations to linear equations in the logarithms.\n- For polynomial systems, attempt to solve by substitution, Vieta's formulas, or factoring. Verify that all cases are considered and no extraneous solutions are introduced.\n- For geometric problems (e.g., planes cutting spheres, tilted cubes), set up coordinates and use algebraic relations to derive equations. Use exact rational arithmetic.\n- For counting problems, use combinatorial reasoning and the principle of inclusion-exclusion or generating functions, using given totals to set up linear equations.\n- Before finalizing, verify the arithmetic and make sure the answer satisfies every condition in the problem statement. If the answer seems plausible and matches the pattern of AIME answers (three-digit integer), double-check for consistency."}}];
+const DOT = `digraph G {
+    rankdir=TB;
+    node [style=filled, shape=circle, fontsize=14, width=0.6, height=0.6];
+    0 [label="0\\n(0.64)", fillcolor=lightgray, tooltip=" "];
+    1 [label="1\\n(0.98)", fillcolor=cyan, tooltip=" "];
+    2 [label="2\\n(0.98)", fillcolor=lightgray, tooltip=" "];
+    3 [label="3\\n(0.98)", fillcolor=orange, tooltip=" "];
+    4 [label="4\\n(0.96)", fillcolor=lightgray, tooltip=" "];
+    5 [label="5\\n(0.89)", fillcolor=lightgray, tooltip=" "];
+    6 [label="6\\n(0.84)", fillcolor=lightgray, tooltip=" "];
+    7 [label="7\\n(0.87)", fillcolor=lightgray, tooltip=" "];
+    8 [label="8\\n(0.93)", fillcolor=lightgray, tooltip=" "];
+    9 [label="9\\n(0.84)", fillcolor=lightgray, tooltip=" "];
+    10 [label="10\\n(0.89)", fillcolor=lightgray, tooltip=" "];
+    11 [label="11\\n(0.89)", fillcolor=lightgray, tooltip=" "];
+    12 [label="12\\n(0.96)", fillcolor=orange, tooltip=" "];
+    13 [label="13\\n(0.91)", fillcolor=lightgray, tooltip=" "];
+    14 [label="14\\n(0.87)", fillcolor=lightgray, tooltip=" "];
+    0 -> 1;
+    0 -> 2;
+    0 -> 3;
+    0 -> 4;
+    0 -> 5;
+    3 -> 6;
+    3 -> 7;
+    3 -> 8;
+    3 -> 9;
+    3 -> 10;
+    3 -> 11;
+    3 -> 12;
+    3 -> 13;
+    3 -> 14;
+}`;
+
+const nodeMap = {};
+NODES.forEach(n => { nodeMap[n.idx] = n; });
+
+let pinnedIdx = null;   // non-null when tooltip is click-pinned (scrollable)
+let hoverIdx = null;    // non-null when hovering over a node
+
+function renderTooltip(idx) {
+  const n = nodeMap[idx];
+  if (!n) return "";
+  let roleBadge = "";
+  if (n.role === "Best") roleBadge = '<span class="role-badge role-best">BEST</span>';
+  else if (n.role === "Pareto Front") roleBadge = '<span class="role-badge role-pareto">PARETO</span>';
+  else if (n.role === "Seed") roleBadge = '<span class="role-badge role-seed">SEED</span>';
+
+  let comps = "";
+  for (const [name, text] of Object.entries(n.components)) {
+    const escaped = text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    comps += '<div class="tt-comp-name">' + name + '</div><div class="tt-comp-text">' + escaped + '</div>';
+  }
+
+  return '<div class="tt-header">Candidate ' + n.idx + roleBadge + '</div>' +
+    '<div class="tt-meta">Score: <strong>' + n.score + '</strong>&nbsp;&nbsp;|&nbsp;&nbsp;Parent(s): ' + n.parents +
+    '</div><div class="tt-hint">' + (pinnedIdx === idx ? 'Click node again to dismiss' : 'Click to pin &amp; scroll') + '</div>' +
+    comps;
+}
+
+function positionTooltip(x, y) {
+  const tt = document.getElementById("tooltip");
+  let tx = x + 16, ty = y + 16;
+  const r = tt.getBoundingClientRect();
+  if (tx + r.width > window.innerWidth - 8) tx = x - r.width - 16;
+  if (ty + r.height > window.innerHeight - 8) ty = y - r.height - 16;
+  if (tx < 8) tx = 8;
+  if (ty < 8) ty = 8;
+  tt.style.left = tx + "px";
+  tt.style.top = ty + "px";
+}
+
+function showTooltip(idx, x, y) {
+  const tt = document.getElementById("tooltip");
+  tt.innerHTML = renderTooltip(idx);
+  tt.style.display = "block";
+  positionTooltip(x, y);
+}
+
+function hideTooltip() {
+  pinnedIdx = null;
+  hoverIdx = null;
+  document.getElementById("tooltip").style.display = "none";
+}
+
+// Click outside tooltip and outside nodes dismisses pinned tooltip
+document.addEventListener("mousedown", function(e) {
+  const tt = document.getElementById("tooltip");
+  if (pinnedIdx !== null && tt.style.display === "block"
+      && !tt.contains(e.target) && !e.target.closest(".node")) {
+    hideTooltip();
+  }
+});
+
+async function render() {
+  const { instance } = await import("https://cdn.jsdelivr.net/npm/@viz-js/viz@3.11.0/lib/viz-standalone.mjs");
+  const viz = await instance();
+  const svg = viz.renderSVGElement(DOT);
+  const container = document.getElementById("graph-container");
+  container.innerHTML = "";
+  container.appendChild(svg);
+
+  // Attach hover listeners and strip native <title> tooltips to avoid double tooltips
+  svg.querySelectorAll(".node").forEach(node => {
+    const title = node.querySelector("title");
+    if (!title) return;
+    const idx = parseInt(title.textContent, 10);
+    if (isNaN(idx)) return;
+    title.remove();  // remove native SVG tooltip
+    node.style.cursor = "pointer";
+    // Hover: show tooltip following the mouse (non-interactive)
+    node.addEventListener("mouseenter", e => {
+      if (pinnedIdx !== null) return;  // don't override a pinned tooltip
+      hoverIdx = idx;
+      showTooltip(idx, e.clientX, e.clientY);
+    });
+    node.addEventListener("mousemove", e => {
+      if (pinnedIdx !== null || hoverIdx !== idx) return;
+      positionTooltip(e.clientX, e.clientY);
+    });
+    node.addEventListener("mouseleave", () => {
+      if (pinnedIdx !== null) return;
+      hoverIdx = null;
+      document.getElementById("tooltip").style.display = "none";
+    });
+    // Click: pin the tooltip so user can scroll it
+    node.addEventListener("click", e => {
+      e.stopPropagation();
+      if (pinnedIdx === idx) { hideTooltip(); return; }
+      pinnedIdx = idx;
+      showTooltip(idx, e.clientX, e.clientY);
+    });
+  });
+  // Also strip <title> from edges and the graph itself
+  svg.querySelectorAll(".edge title").forEach(t => t.remove());
+  const graphTitle = svg.querySelector(":scope > title");
+  if (graphTitle) graphTitle.remove();
+}
+
+render().catch(err => {
+  document.getElementById("graph-container").innerHTML =
+    "<p style='color:red'>Failed to render graph: " + err.message + "</p>" +
+    "<pre>" + DOT.replace(/</g,"&lt;") + "</pre>";
+});
+</script>
+</body>
+</html>

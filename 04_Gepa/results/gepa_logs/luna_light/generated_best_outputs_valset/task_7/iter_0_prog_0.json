@@ -1,0 +1,4 @@
+{
+    "reasoning": "For a fixed \\(n\\), \\(\\binom{\\binom n2}{2}\\) counts pairs of edges among the \\(\\binom n2\\) edges of a complete graph on \\(n\\) vertices.\n\nSuch a pair of edges is either:\n\n- incident, determined by choosing 3 vertices and then choosing 2 of the 3 edges among them: \\(3\\binom n3\\);\n- disjoint, determined by choosing 4 vertices and pairing them into 2 edges: \\(3\\binom n4\\).\n\nThus,\n\\[\n\\binom{\\binom n2}{2}=3\\binom n3+3\\binom n4.\n\\]\n\nTherefore the sum is\n\\[\n3\\sum_{n=3}^{40}\\binom n3+3\\sum_{n=3}^{40}\\binom n4\n=3\\binom{41}{4}+3\\binom{41}{5}.\n\\]\n\nNow,\n\\[\n\\binom{41}{4}=101270,\\qquad \\binom{41}{5}=749398.\n\\]\nHence the sum is\n\\[\n3(101270+749398)=2,552,004.\n\\]\nThe remainder upon division by \\(1000\\) is \\(\\boxed{4}\\).",
+    "answer": "\\(\\boxed{4}\\)"
+}

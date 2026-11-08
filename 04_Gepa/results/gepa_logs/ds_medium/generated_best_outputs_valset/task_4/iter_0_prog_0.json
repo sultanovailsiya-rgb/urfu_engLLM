@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let\n\\[\nP(x)=2x^2+ax+b,\\qquad Q(x)=-2x^2+cx+d.\n\\]\nSince both pass through \\((16,54)\\) and \\((20,53)\\), the values of \\(P\\) and \\(Q\\) are fixed at those points.\n\nFor \\(P\\), subtracting the two point conditions gives:\n\\[\nP(20)-P(16)=53-54=-1.\n\\]\nBut\n\\[\nP(20)-P(16)=(800+20a+b)-(512+16a+b)=288+4a.\n\\]\nThus\n\\[\n288+4a=-1 \\implies a=-\\frac{289}{4}.\n\\]\nUsing \\(P(16)=54\\),\n\\[\n512+16\\left(-\\frac{289}{4}\\right)+b=54\n\\]\n\\[\n512-1156+b=54 \\implies b=698.\n\\]\nSo \\(P(0)=b=698\\).\n\nFor \\(Q\\), similarly:\n\\[\nQ(20)-Q(16)=53-54=-1.\n\\]\nBut\n\\[\nQ(20)-Q(16)=(-800+20c+d)-(-512+16c+d)=-288+4c.\n\\]\nThus\n\\[\n-288+4c=-1 \\implies c=\\frac{287}{4}.\n\\]\nUsing \\(Q(16)=54\\),\n\\[\n-512+16\\left(\\frac{287}{4}\\right)+d=54\n\\]\n\\[\n-512+1148+d=54 \\implies d=-582.\n\\]\nSo \\(Q(0)=d=-582\\).\n\nTherefore,\n\\[\nP(0)+Q(0)=698-582=116.\n\\]",
+    "answer": "116"
+}

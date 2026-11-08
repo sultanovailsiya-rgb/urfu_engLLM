@@ -1,0 +1,4 @@
+{
+    "reasoning": "Let the least number of apples be \\(a\\) and the common difference be \\(d\\). Since the sequence is increasing from least to greatest, the greatest number is \\(a+5d\\).\n\nGiven that the greatest is double the least:\n\\[\na+5d=2a \\implies a=5d.\n\\]\n\nThe sum of the six terms is\n\\[\n\\frac{6}{2}\\big(a+(a+5d)\\big)=3(2a+5d)=990.\n\\]\nSubstitute \\(a=5d\\):\n\\[\n3(10d+5d)=45d=990 \\implies d=22.\n\\]\nThus,\n\\[\na=5(22)=110,\n\\]\nand the greatest number is\n\\[\na+5d=110+5(22)=220.\n\\]",
+    "answer": "220"
+}
