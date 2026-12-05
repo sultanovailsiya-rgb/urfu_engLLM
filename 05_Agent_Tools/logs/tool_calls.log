@@ -1,0 +1,8 @@
+{"time": "2026-12-05T19:19:39.767125+00:00", "turn": "df697e34-0794-4624-a992-afb7238d759a", "tool": "weather", "arguments": {"city": "Moscow"}, "result": "Moscow: -7.0 °C"}
+{"time": "2026-12-05T19:19:43.652300+00:00", "turn": "c932b81a-e6c2-455b-b4e3-b8e14d734841", "tool": "web_search", "arguments": {"query": "LangChain новости"}, "result": "LangChain raises $300m at a $3bn valuation to help companies run AI agents — https://thenextweb.com/news/langchain-300m-series-c-3bn-valuation-capitalg-langsmith\nLangChain and NVIDIA Launch NemoClaw Deep Agents Blueprint for Enterprise Agents — https://www.prnewswire.com/news-releases/langchain-and-nvidia-launch-nemocl"}
+{"time": "2026-12-05T19:19:47.794772+00:00", "turn": "881abdcb-70de-45c7-9177-e5035f9fc429", "tool": "calculator", "arguments": {"expression": "17 * 24 + 3"}, "result": "411"}
+{"time": "2026-12-05T19:19:50.402939+00:00", "turn": "fa6f444f-6238-47d9-8b03-e36baaf4d2c1", "tool": "weather", "arguments": {"city": "Moscow"}, "result": "Moscow: -7.0 °C"}
+{"time": "2026-12-05T19:19:51.313509+00:00", "turn": "fa6f444f-6238-47d9-8b03-e36baaf4d2c1", "tool": "calculator", "arguments": {"expression": "-7.0 + 3"}, "result": "-4.0"}
+{"time": "2026-12-05T19:19:56.089534+00:00", "turn": "e7129c6d-ea79-42d8-8121-057c1dbff5ec", "tool": "no tool", "arguments": {}, "result": "Пожалуйста! Хорошего дня!"}
+{"time": "2026-12-05T19:19:56.677579+00:00", "turn": "8c599bc7-b9e5-4ae2-ae1e-594845b71260", "tool": "no tool", "arguments": {}, "result": "В Москве была **-7.0 °C**."}
+{"time": "2026-12-05T19:20:01.471972+00:00", "turn": "a649417a-7598-48f6-bd22-18ac28e8f945", "tool": "no tool", "arguments": {}, "result": "На первый отдельный вопрос к калькулятору ответ было **411** (для выражения 17 × 24 + 3)."}
