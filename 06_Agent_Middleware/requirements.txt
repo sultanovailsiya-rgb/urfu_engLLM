@@ -1,0 +1,17 @@
+ddgs==9.16.1
+httpx==0.29.0
+ipykernel==7.4.0
+langchain==1.2.10
+langchain-core==1.2.16
+langchain-openai==1.1.10
+langgraph==1.0.9
+langgraph-checkpoint==4.0.3
+langgraph-checkpoint-sqlite==3.0.3
+langgraph-prebuilt==1.0.8
+langgraph-sdk==0.3.15
+langsmith==0.16.8
+nbconvert==7.17.2
+nbformat==5.11.1
+pytest==9.2.0
+pytest-xdist==3.8.0
+python-dotenv==1.2.4

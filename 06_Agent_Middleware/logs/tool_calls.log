@@ -1,0 +1,6 @@
+{"time": "2026-12-07T18:39:06.656903+00:00", "turn": "5bc1f885-058c-4aef-aa3c-b0f11e1227a9", "tool": "weather", "arguments": {"city": "Moscow"}, "result": "Moscow: -0.7 °C"}
+{"time": "2026-12-07T18:39:10.265991+00:00", "turn": "65abc725-2752-4e82-874c-2e6edac9e5db", "tool": "web_search", "arguments": {"query": "события на выходных в Казани"}, "result": "День матери и Jadidfest. Куда сходить в Казани 28 и 29 ноября: полная афиша — https://kazan.aif.ru/society/details/den-materi-i-jadidfest-kuda-shodit-v-kazani-28-i-29-noyabrya-polnaya-afisha"}
+{"time": "2026-12-07T18:39:13.123162+00:00", "turn": "5e557e35-eac5-4d1b-8083-29b667a9961d", "tool": "calculator", "arguments": {"expression": "1500 + 2300 + 750"}, "result": "4550"}
+{"time": "2026-12-07T18:39:15.369475+00:00", "turn": "1d069204-6824-43e6-8d1e-4f45003827d8", "tool": "no tool", "arguments": {}, "result": "Хорошо, запомнил: твой город — Казань (Kazan). Буду учитывать это в дальнейшем. Чем помочь с планированием прогулки?"}
+{"time": "2026-12-07T18:39:17.313205+00:00", "turn": "aea850f6-626c-4f9d-bf12-d051430258c5", "tool": "weather", "arguments": {"city": "Kazan"}, "result": "Kazan’: -6.1 °C"}
+{"time": "2026-12-07T18:39:26.940590+00:00", "turn": "4e118aa1-b5a7-42f5-a987-bcbd7c1e1e7e", "tool": "weather", "arguments": {"city": "Kazan"}, "result": "Kazan’: -6.1 °C"}
